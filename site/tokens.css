@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap");
+
+/*
+  LearnMind design tokens: "Lapis & margin"
+  Ultramarine from illuminated manuscripts, white paper, a student's highlighter.
+  The answer is the main text; its source sits in the margin.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* surfaces */
+  --paper: light-dark(#ffffff, #0d1430);
+  --vellum: light-dark(#f3f5fa, #111a3a);
+  --paper-2: var(--vellum);
+  --line: light-dark(#e2e6f0, #232d52);
+  --rule: light-dark(#c8cfe0, #34406a);
+
+  /* ink */
+  --ink: light-dark(#0b1330, #eef1fb);
+  --ink-2: light-dark(#4a5470, #a6b0cc);
+  --ink-3: light-dark(#6b7591, #7e89a8);
+
+  /* lapis (ultramarine) */
+  --lapis: light-dark(#1e36a8, #8098ff);
+  --lapis-deep: #0d1747;
+  --lapis-field: light-dark(#1e36a8, #16257a);
+  --lapis-wash: light-dark(#eaeefc, #18245a);
+  --on-lapis: #ffffff;
+  --night: light-dark(#0b1330, #070b1f);
+
+  /* the highlighter: evidence only */
+  --mark: light-dark(#ffe45c, rgba(255, 220, 70, 0.32));
+  --mark-solid: #ffe45c;
+
+  /* courses (validated for colour-vision deficiency, light and dark) */
+  --c-ds: light-dark(#3355d6, #5c7bf0);
+  --c-comms: #e07b39;
+  --c-gis: #1a9e8f;
+
+  /* type */
+  --font-ui: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-book: "Amiri", "Traditional Arabic", Georgia, serif;
+
+  /* shape: small radii, hierarchy by size */
+  --r-mark: 3px;
+  --r-control: 8px;
+  --r-sheet: 12px;
+  --r-panel: var(--r-sheet);
+  --r-pill: 999px;
+  --shadow-sheet: 0 1px 0 rgba(11, 19, 48, 0.04), 0 30px 60px -30px rgba(6, 12, 40, 0.45);
+  --shadow-lift: var(--shadow-sheet);
+
+  /* eight-point star lattice, from manuscript illumination */
+  --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+mark {
+  color: inherit;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat right / 100% 80%;
+  padding: 0 0.12em;
+  border-radius: var(--r-mark);
+}

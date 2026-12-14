@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnMind</title>
+<meta name="claude:search" content="Landing page for LearnMind, an Arabic study assistant that answers questions only from course books, starting with three and open to any course added as a text file. Laid out like a bilingual Arabic study book: a giant Amiri Arabic headline with a highlighter sweep, an annotated answer sheet whose source passage sits in the margin, Arabic running heads in a margin column, a two-number results verdict, one question traced through the pipeline, an app screenshot with numbered notes, and books drawn as page blocks cut into passages with a slot for a new course. Ultramarine, white paper and highlighter yellow. A project showcase or product page.">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--font-ui);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{margin:0;font-weight:600}
+h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.06;letter-spacing:-.032em;max-width:20ch}
+h3{font-size:1.05rem;line-height:1.35;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.lede{color:var(--ink-2);max-width:58ch;font-size:1.1rem;margin-top:20px}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:3px;border-radius:4px}
+[dir=rtl]{text-align:right}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);display:inline-block}
+.num{font-variant-numeric:tabular-nums}
+figcaption,.figcap{font-size:.86rem;color:var(--ink-2);line-height:1.5;max-width:72ch}
+figcaption b,.figcap b{color:var(--lapis);font-weight:600;margin-inline-end:6px}
+
+/* ---------- book grid: a margin column carries Arabic running heads ---------- */
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 clamp(24px,4vw,56px);padding:clamp(88px,10vw,144px) 0;border-top:1px solid var(--line)}
+.sec.flush{border-top:0}
+.rh{position:sticky;top:104px;align-self:start;padding-top:6px}
+.rh .ar{font:700 clamp(1.6rem,2.4vw,2.1rem)/1.45 var(--font-book);color:var(--lapis);display:block;text-align:left}
+.rh .en{display:block;font-size:.84rem;color:var(--ink-3);margin-top:2px}
+.rh .folio{display:block;width:32px;height:2px;background:var(--lapis);margin-bottom:18px}
+.band{background:var(--vellum)}
+.band .sec{border-top:0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:30;border-bottom:1px solid transparent;transition:background .2s,border-color .2s}
+.nav .wrap{display:flex;align-items:center;gap:2px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.08rem;letter-spacing:-.015em;text-decoration:none;color:#fff;margin-inline-end:auto}
+.brand svg{width:30px;height:30px}
+.nav .l{padding:8px 14px;text-decoration:none;font-size:.93rem;color:rgba(255,255,255,.72)}
+.nav .l:hover,.nav .l[aria-current=true]{color:#fff}
+.nav.solid{background:var(--paper);border-color:var(--line)}
+.nav.solid .brand{color:var(--ink)}
+.nav.solid .l{color:var(--ink-2)}
+.nav.solid .l:hover{color:var(--ink)}
+.nav.solid .l[aria-current=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--lapis)}
+.nav .cta{margin-inline-start:14px}
+.nav.solid .cta{background:var(--lapis);border-color:var(--lapis);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r-control);font:500 .98rem var(--font-ui);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn.sm{min-height:40px;padding:0 16px;font-size:.9rem}
+.btn.paper{background:#fff;color:#0d1747}
+.btn.paper:hover{background:var(--mark-solid)}
+.btn.line{border-color:rgba(255,255,255,.32);color:#fff}
+.btn.line:hover{border-color:#fff}
+
+/* ---------- hero: the title page ---------- */
+.hero{position:relative;isolation:isolate;color:#fff;padding-top:132px}
+.field{position:absolute;inset:0 0 230px;z-index:-1;background:var(--lapis-deep);overflow:hidden}
+.field::before{content:"";position:absolute;inset:0;background:var(--lattice) 0 0/72px 72px;opacity:.09;-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 75%);mask-image:linear-gradient(100deg,transparent 35%,#000 75%)}
+.field::after{content:"";position:absolute;width:1000px;height:1000px;right:-300px;top:-480px;background:radial-gradient(closest-side,rgba(64,98,255,.5),transparent)}
+.display{font:700 clamp(3.4rem,9.4vw,8.6rem)/1.32 var(--font-book);text-align:right;margin:0 0 0 auto;letter-spacing:0}
+.display span{display:block}
+.display .hl{color:#0d1747;width:fit-content;margin-left:auto;padding:0 .14em;background:linear-gradient(var(--mark-solid),var(--mark-solid)) no-repeat right 58%/100% 76%;animation:hl 1.1s cubic-bezier(.65,0,.2,1) .35s both}
+@keyframes hl{from{background-size:0 76%;color:#fff}60%{color:#fff}to{background-size:100% 76%;color:#0d1747}}
+.title{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 64px;align-items:end;margin-top:clamp(28px,4vw,48px);padding-top:28px;border-top:1px solid rgba(255,255,255,.18)}
+.title h1{font-size:clamp(1.9rem,3.3vw,2.85rem);line-height:1.1;letter-spacing:-.03em;max-width:20ch}
+.title p{color:rgba(226,232,255,.8);font-size:1.06rem;max-width:46ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+/* the sheet */
+.desk{position:relative;margin-top:clamp(84px,9vw,112px)}
+.tabs{position:absolute;bottom:100%;right:28px;display:flex;gap:4px;direction:rtl}
+.tab{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--r-control) var(--r-control) 0 0;background:rgba(255,255,255,.09);color:rgba(255,255,255,.84);font:500 .9rem var(--font-ui);cursor:pointer;box-shadow:inset 0 3px 0 var(--c);white-space:nowrap;transition:background .15s}
+.tab:hover{background:rgba(255,255,255,.16)}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);height:48px;margin-top:-4px}
+.sheet{position:relative;background:var(--paper);color:var(--ink);border-radius:var(--r-sheet) 0 var(--r-sheet) var(--r-sheet);box-shadow:var(--shadow-sheet),0 0 0 1px rgba(13,23,71,.06)}
+.spread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.4fr);direction:rtl}
+.body{padding:clamp(24px,4vw,48px) clamp(22px,4vw,52px) 36px}
+.margin{padding:clamp(24px,4vw,48px) clamp(22px,3vw,36px) 36px;border-inline-start:1px solid var(--line);background:linear-gradient(270deg,var(--vellum),var(--paper) 90%)}
+.lbl{display:block;font:500 .8rem var(--font-ui);color:var(--ink-3);margin-bottom:10px;text-align:right}
+.lbl span{direction:ltr;unicode-bidi:isolate}
+.qtext{font-size:clamp(1.2rem,2vw,1.45rem);font-weight:600;line-height:1.7;color:var(--lapis)}
+.atext{margin-top:22px;padding-top:22px;border-top:1px solid var(--line);font-size:1.12rem;line-height:2.15}
+.passage{font:400 1.3rem/2 var(--font-book);margin:0}
+.ref{margin-top:10px;font-size:.84rem;color:var(--ink-2)}
+mark[data-n]{transition:box-shadow .15s}
+mark[data-n]::after{content:attr(data-a);unicode-bidi:isolate;font:600 .62em/1 var(--font-ui);color:var(--lapis);vertical-align:super;margin-inline-start:2px}
+.sheet[data-hl="1"] mark[data-n="1"],.sheet[data-hl="2"] mark[data-n="2"]{box-shadow:0 0 0 2px var(--lapis)}
+.scores{display:grid;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);direction:ltr}
+.meter{display:grid;grid-template-columns:128px minmax(0,1fr) 36px;gap:12px;align-items:center;font-size:.84rem;color:var(--ink-2)}
+.meter>div{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--lapis);transition:width .9s cubic-bezier(.3,0,.2,1) .9s}
+.meter b{text-align:right;color:var(--ink);font-weight:600}
+.sheet-foot{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:14px clamp(22px,4vw,52px);border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-3)}
+.sheet-foot kbd{font:500 .76rem var(--font-ui);border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink-2)}
+.sweep .sheet mark{animation:sweep .8s cubic-bezier(.6,0,.2,1) both .2s}
+.sweep .margin mark{animation-delay:.8s}
+@keyframes sweep{from{background-size:0 80%}to{background-size:100% 80%}}
+
+/* ---------- verdict: two numbers, one argument ---------- */
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:8px}
+.vcol{padding-right:clamp(20px,4vw,56px)}
+.vcol+.vcol{padding:0 0 0 clamp(20px,4vw,56px);border-left:1px solid var(--line)}
+.vnum{display:block;font-weight:300;font-size:clamp(5rem,12vw,10.5rem);line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.vcol:first-child .vnum{color:var(--lapis)}
+.vcol h3{font-size:1.25rem;margin-top:22px;letter-spacing:-.02em}
+.vcol p{color:var(--ink-2);margin-top:6px;max-width:36ch;min-height:5em}
+.ruler{position:relative;height:30px;margin-top:26px;border-bottom:1px solid var(--rule);background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 10%) bottom/100% 7px no-repeat}
+.ruler::after{content:"";position:absolute;right:0;bottom:0;width:1px;height:12px;background:var(--rule)}
+.ruler i{position:absolute;bottom:-1px;left:0;height:4px;width:0;background:var(--c,var(--ink));transition:width 1.2s cubic-bezier(.3,0,.2,1)}
+.ruler b{position:absolute;bottom:8px;transform:translateX(-50%);width:2px;height:18px;background:var(--c,var(--ink));opacity:0;transition:opacity .3s 1s}
+.verdict.on .ruler b{opacity:1}
+.rscale{display:flex;justify-content:space-between;font-size:.74rem;color:var(--ink-3);margin-top:6px}
+.vline{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vline div b{display:block;font-weight:600;font-size:1.6rem;letter-spacing:-.03em}
+.vline div span{display:block;font-size:.86rem;line-height:1.5;color:var(--ink-2);margin-top:6px;max-width:30ch}
+
+/* ---------- pipeline: one question traced ---------- */
+.trace{display:grid;grid-template-columns:minmax(0,3.6fr) minmax(0,4.4fr) minmax(0,4fr);gap:0;margin-top:56px;counter-reset:s}
+.stage{position:relative;padding:0 28px;counter-increment:s;display:flex;flex-direction:column}
+.stage:first-child{padding-left:0}
+.stage:last-child{padding-right:0}
+.stage+.stage{border-left:1px solid var(--rule)}
+.stage .k{display:flex;align-items:baseline;gap:12px}
+.stage .k::before{content:counter(s);font-weight:300;font-size:2.6rem;line-height:1;color:var(--lapis);letter-spacing:-.04em}
+.stage p.d{color:var(--ink-2);font-size:.95rem;margin-top:10px}
+.art{margin-top:24px;flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:10px}
+.bub{font-size:.9rem;line-height:1.75;padding:9px 14px;border-radius:var(--r-control);width:fit-content;max-width:100%;margin-left:auto}
+.bub small{display:block;font-size:.72rem;color:var(--ink-3);direction:ltr;text-align:left}
+.bub.b1{background:var(--paper);border:1px solid var(--line)}
+.bub.b2{background:var(--lapis);color:#fff}
+.bub.b2 small{color:rgba(255,255,255,.72)}
+.join{width:1px;height:22px;background:var(--rule);margin-left:auto;margin-right:28px}
+.grid338{display:flex;flex-wrap:wrap;gap:3px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-control)}
+.grid338 i{width:8px;height:8px;border-radius:1.5px;background:var(--c);opacity:.2}
+.grid338 i.hit{opacity:1;box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--c)}
+.vleg{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:var(--ink-2)}
+.vleg span{display:flex;align-items:center;gap:6px}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-control);padding:16px 18px;font-size:.98rem;line-height:2.05}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tags code{font:500 .76rem var(--font-ui);color:var(--lapis);background:var(--paper);border:1px solid var(--line);padding:1px 8px;border-radius:4px}
+.trace+.figcap{margin-top:40px}
+
+/* ---------- app figure ---------- */
+.appfig{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:48px}
+.shot{margin:0}
+.shot .img{position:relative;border-radius:var(--r-sheet);overflow:hidden;box-shadow:var(--shadow-sheet),0 0 0 1px var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--mark-solid);color:#0d1747;font:600 .84rem/30px var(--font-ui);text-align:center;box-shadow:0 0 0 3px var(--lapis-deep),0 6px 14px -4px rgba(13,23,71,.5);cursor:default;border:0;padding:0;transition:transform .15s}
+.pin[aria-pressed=true]{transform:scale(1.15)}
+.notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:n}
+.notes li{counter-increment:n;padding-top:16px;border-top:2px solid var(--line);transition:border-color .15s}
+.notes li::before{content:counter(n);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:600;font-size:.8rem;background:var(--lapis-wash);color:var(--lapis);margin-bottom:10px}
+.notes li.on{border-color:var(--lapis)}
+.notes li.on::before{background:var(--mark-solid);color:#0d1747}
+.notes h3{font-size:1rem}
+.notes p{font-size:.9rem;color:var(--ink-2);margin-top:4px}
+.shot figcaption{margin-top:14px}
+
+/* ---------- books: page blocks cut into passages ---------- */
+.blocks{margin-top:56px}
+.scale{display:grid;grid-template-columns:minmax(0,1fr);margin-left:0;font-size:.74rem;color:var(--ink-3)}
+.scale div{position:relative;height:16px;border-bottom:1px solid var(--rule)}
+.scale span{position:absolute;bottom:4px;transform:translateX(-50%)}
+.scale span:first-child{transform:none}
+.blk{padding:28px 0 26px;border-bottom:1px solid var(--line)}
+.blk .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.blk .ar{font:700 1.55rem/1.4 var(--font-book)}
+.blk .en{font-size:.86rem;color:var(--ink-2)}
+.blk .wpp{font-size:.9rem;color:var(--ink-2);text-align:right}
+.blk .wpp b{font-weight:600;color:var(--ink);font-size:1.05rem}
+.edge{position:relative;height:34px;margin-top:12px;border-radius:2px 4px 4px 2px;background:var(--c) repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--p) - 1px),rgba(255,255,255,.5) calc(100% / var(--p) - 1px) calc(100% / var(--p)));box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.edge::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(13,23,71,.08)}
+.blk .meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:.84rem;color:var(--ink-2)}
+.blk .meta b{color:var(--ink);font-weight:600}
+.blocks+.figcap{margin-top:20px}
+.blk.next .ar{color:var(--ink-3)}
+.blk.next .edge{width:36%;background:repeating-linear-gradient(135deg,transparent 0 7px,var(--lapis-wash) 7px 9px);border:1.5px dashed var(--lapis);box-shadow:none}
+.blk.next .edge::after{display:none}
+.addc{margin-top:48px;padding:28px clamp(20px,3vw,32px);background:var(--vellum);border-radius:var(--r-sheet);border-top:3px solid var(--lapis)}
+.addc h3{font-size:1.15rem}
+.addc ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.addc li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.addc li b{font-weight:300;font-size:2rem;line-height:1;color:var(--lapis)}
+.addc p{font-size:.92rem;color:var(--ink-2)}
+.addc code{font:500 .84em Consolas,"SFMono-Regular",ui-monospace,monospace;background:var(--paper);border:1px solid var(--line);padding:0 5px;border-radius:4px;color:var(--ink);white-space:nowrap}
+
+#tip{position:fixed;pointer-events:none;background:#0d1747;color:#fff;font-size:.82rem;line-height:1.45;padding:8px 12px;border-radius:6px;opacity:0;transition:opacity .12s;z-index:40;max-width:260px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+
+/* ---------- colophon ---------- */
+.colophon{background:var(--lapis-deep);color:rgba(226,232,255,.64);font-size:.88rem}
+.colophon .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 clamp(24px,4vw,56px);padding-top:32px;padding-bottom:48px;border-top:1px solid rgba(255,255,255,.14)}
+.colophon .ar{font:700 1.3rem/1.4 var(--font-book);color:#fff}
+.colophon p{max-width:70ch}
+.colophon p+p{margin-top:8px}
+
+/* inside the Streamlit app the app's own button takes the place of the nav call to action */
+[data-host=streamlit] .nav .cta{visibility:hidden}
+
+@media(max-width:1000px){
+  .notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trace{grid-template-columns:minmax(0,1fr);gap:40px}
+  .stage,.stage:first-child,.stage:last-child{padding:0}
+  .stage+.stage{border-left:0;border-top:1px solid var(--rule);padding-top:40px}
+  .join{margin-right:28px}
+}
+@media(max-width:900px){
+  .nav .l{display:none}
+  .sec,.colophon .wrap{grid-template-columns:minmax(0,1fr)}
+  .rh{position:static}
+  .addc ol{grid-template-columns:minmax(0,1fr)}
+  .rh{margin-bottom:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .rh .folio{display:none}
+  .title{grid-template-columns:minmax(0,1fr)}
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .margin{border-inline-start:0;border-top:1px solid var(--line);background:var(--vellum)}
+  .tabs{right:0;left:0;overflow-x:auto;scrollbar-width:none}
+  .sheet{border-radius:0 0 var(--r-sheet) var(--r-sheet)}
+  .field{bottom:280px}
+  .verdict{grid-template-columns:minmax(0,1fr)}
+  .vcol{padding:0}
+  .vcol+.vcol{padding:40px 0 0;border-left:0;border-top:1px solid var(--line);margin-top:40px}
+}
+@media(max-width:600px){
+  .hero{padding-top:108px}
+  .display{font-size:clamp(2.2rem,11vw,3.4rem)}
+  .tab{padding:0 12px;font-size:.84rem}
+  .notes{grid-template-columns:minmax(0,1fr)}
+  .pin{width:22px;height:22px;margin:-11px 0 0 -11px;line-height:22px;font-size:.72rem;box-shadow:0 0 0 2px var(--lapis-deep)}
+  .meter{grid-template-columns:110px minmax(0,1fr) 34px}
+  .nav .cta{display:none}
+  .vline{grid-template-columns:minmax(0,1fr);gap:16px}
+  .sheet-foot span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1e36a8"/><rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="#fff" stroke-opacity=".25"/><path d="M10 9v14h7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 18h8.5" stroke="#ffe45c" stroke-width="5" stroke-linecap="round"/></svg>
+      LearnMind
+    </a>
+    <a class="l" href="#how">How it works</a>
+    <a class="l" href="#app">The app</a>
+    <a class="l" href="#books">Courses</a>
+    <a class="btn line sm cta" href="#verdict">See the results</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="field" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="display" dir="rtl" lang="ar"><span>اسأل كتابك،</span><span class="hl">والإجابة من صفحاته</span></p>
+    <div class="title">
+      <div>
+        <h1>Answers written from the course book, not from memory.</h1>
+      </div>
+      <div>
+        <p>LearnMind is an Arabic study assistant for university courses, starting with three. It searches the books first, then answers only from the passages it found.</p>
+        <div class="actions">
+          <a class="btn paper" href="#verdict">See the results</a>
+          <a class="btn line" href="#how">How an answer is made</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="desk" id="demo">
+      <div class="tabs" role="tablist" aria-label="Example question by course" id="tabs"></div>
+      <article class="sheet" id="sheet" aria-live="polite">
+        <div class="spread">
+          <div class="body" dir="rtl">
+            <span class="lbl"><span>Student's question</span></span>
+            <p class="qtext" lang="ar" id="q"></p>
+            <p class="atext" lang="ar" id="a"></p>
+          </div>
+          <aside class="margin" dir="rtl" aria-label="Source passage">
+            <span class="lbl"><span id="srclbl"></span></span>
+            <blockquote class="passage" lang="ar" id="s"></blockquote>
+            <p class="ref" lang="ar" id="ref"></p>
+            <div class="scores" id="scores"></div>
+          </aside>
+        </div>
+        <div class="sheet-foot"><span>Real question, answer and scores from the evaluation set, shortened. Matching numbers pair each claim with its source.</span><span>Switch course with <kbd>&larr;</kbd> <kbd>&rarr;</kbd></span></div>
+      </article>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="sec flush" id="verdict" aria-labelledby="v-h">
+    <div class="rh"><span class="folio"></span><span class="ar" lang="ar" dir="rtl">الخلاصة</span><span class="en" id="v-h">Results in brief</span></div>
+    <div>
+      <div class="verdict" id="vd">
+        <div class="vcol" style="--c:var(--lapis)">
+          <span class="vnum">.94</span>
+          <h3>It finds the right page</h3>
+          <p>Context recall: the passage the reference answer depends on was among the 10 retrieved.</p>
+          <div class="ruler"><i data-w="93.8%"></i><b style="left:93.8%"></b></div>
+          <div class="rscale num"><span>0</span><span>0.5</span><span>1</span></div>
+        </div>
+        <div class="vcol" style="--c:var(--ink)">
+          <span class="vnum">.58</span>
+          <h3>It loses points on wording</h3>
+          <p>Answer accuracy: agreement with the reference answer, graded in quarter steps.</p>
+          <div class="ruler"><i data-w="58.1%"></i><b style="left:58.1%"></b></div>
+          <div class="rscale num"><span>0</span><span>0.5</span><span>1</span></div>
+        </div>
+      </div>
+      <div class="vline">
+        <div><b class="num">214</b><span>questions written from the three books and scored with RAGAS</span></div>
+        <div><b class="num">.89</b><span>faithfulness: claims in the answers are backed by the retrieved text</span></div>
+        <div><b class="num">.85</b><span>context precision: useful passages are ranked near the top</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band" id="how">
+  <div class="wrap">
+    <section class="sec" aria-labelledby="h-h">
+      <div class="rh"><span class="folio"></span><span class="ar" lang="ar" dir="rtl">كيف تُصنع الإجابة</span><span class="en">How it works</span></div>
+      <div>
+        <h2 id="h-h">One follow-up question, traced through the pipeline</h2>
+        <p class="lede">Each step is a node in a LangGraph pipeline, and every step stays inside the courses the student picked. Here a student asks a short follow-up about the Tetra radio system.</p>
+        <ol class="trace" style="list-style:none;padding:0">
+          <li class="stage">
+            <h3 class="k">Sharpen the question</h3>
+            <p class="d">The model rewrites the message into one precise query, using the earlier turns.</p>
+            <div class="art" aria-hidden="true">
+              <p class="bub b1" dir="rtl" lang="ar"><small>Student's follow-up</small>وما التقنية التي يعتمد عليها؟</p>
+              <span class="join"></span>
+              <p class="bub b2" dir="rtl" lang="ar"><small>Search query</small>ما التقنية التي يستند إليها نظام تيترا في إدارة الاتصال؟</p>
+            </div>
+            <div class="tags"><code>gpt-4o-mini</code></div>
+          </li>
+          <li class="stage">
+            <h3 class="k">Find the passages</h3>
+            <p class="d">The query is compared against all 338 passages. The 10 closest move on.</p>
+            <div class="art" aria-hidden="true">
+              <div class="grid338" id="g338"></div>
+              <div class="vleg" id="vleg"></div>
+            </div>
+            <div class="tags"><code>text-embedding-3-large</code><code>FAISS</code><code>k = 10</code></div>
+          </li>
+          <li class="stage">
+            <h3 class="k">Answer from the book</h3>
+            <p class="d">The answer is written from those passages alone, then saved with the conversation.</p>
+            <div class="art" aria-hidden="true">
+              <p class="mini" dir="rtl" lang="ar">يعتمد نظام تيترا على <mark>تقنية نفاذ متعدد التقسيم الوقتي (TDMA)</mark>، التي <mark>تسمح لعدد من المستخدمين بمشاركة قناة التردد نفسها</mark> بشكل آمن.</p>
+            </div>
+            <div class="tags"><code>gpt-4o-mini</code><code>SQLite</code></div>
+          </li>
+        </ol>
+        <p class="figcap"><b>Figure 1</b>Each square in step 2 is one passage, grouped by book. Which 10 are lit is illustrative; the answer in step 3 is the real one from the evaluation set.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap" id="app">
+  <section class="sec flush" aria-labelledby="a-h">
+    <div class="rh"><span class="folio"></span><span class="ar" lang="ar" dir="rtl">التطبيق</span><span class="en">The app</span></div>
+    <div>
+      <h2 id="a-h">A chat set for reading Arabic</h2>
+      <p class="lede">Students log in, pick the courses to search and ask in Arabic. Every conversation is kept, so revision picks up where it stopped.</p>
+      <div class="appfig">
+        <figure class="shot">
+          <div class="img" id="shot">
+            <img src="app-chat.png" width="2560" height="1200" loading="lazy" alt="The LearnMind chat: a dark sidebar with a saved conversation, course filter chips above the chat, a student's question about the Tetra system in a blue bubble, and the Arabic answer below it.">
+          </div>
+          <figcaption><b>Figure 2</b>The Streamlit app answering a communications question. Numbers match the notes below.</figcaption>
+        </figure>
+        <ol class="notes" id="notes">
+          <li data-p="1"><h3>Saved conversations</h3><p>Each chat is stored with the student's account and named after its first question.</p></li>
+          <li data-p="2"><h3>Choose the books</h3><p>Course chips limit the search. With none selected, all three books are searched.</p></li>
+          <li data-p="3"><h3>Right to left throughout</h3><p>Questions and answers are set for Arabic reading, with the student on the right.</p></li>
+          <li data-p="4"><h3>Follow-ups keep context</h3><p>Earlier turns feed the rewrite step, so a short follow-up still finds the right pages.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="books">
+  <section class="sec" aria-labelledby="b-h">
+    <div class="rh"><span class="folio"></span><span class="ar" lang="ar" dir="rtl">الكتب المقررة</span><span class="en">Courses</span></div>
+    <div>
+      <h2 id="b-h">Three courses today, room for any course you add</h2>
+      <p class="lede">Each course is one book saved as a text file. LearnMind cleans it of diacritics, splits it where the meaning shifts and adds the passages to its search index. Nothing in the pipeline is specific to GIS, communications or data science, so the same steps work for any subject.</p>
+      <div class="blocks">
+        <div class="scale" aria-hidden="true"><div id="scale"></div></div>
+        <div id="blks"></div>
+        <div class="blk next">
+          <div class="top"><div><span class="ar" dir="rtl" lang="ar">مقرر جديد</span> <span class="en">Your next course</span></div>
+          <p class="wpp">Any book saved as a text file</p></div>
+          <div class="edge" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="figcap"><b>Figure 3</b>Each bar is a book drawn to scale by word count and cut into its passages. The GIS book is four times longer than data science but gets only 30% more passages, because dense chapters become longer passages. Cuts are evenly spaced at each book's average passage length; real passages vary.</p>
+
+      <div class="addc">
+        <h3>Adding a course</h3>
+        <ol>
+          <li><b>1</b><p>Save the course book as a <code>.txt</code> file in <code>data/text_data</code>. Its file name becomes the course name.</p></li>
+          <li><b>2</b><p>Delete <code>data/text_data_faiss_index</code>. The app rebuilds the search index with the new book on its next start.</p></li>
+          <li><b>3</b><p>Add the course name to <code>COURSES</code> in <code>streamlit_app.py</code>, so students can pick it above the chat.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <p class="ar" lang="ar" dir="rtl" style="text-align:left">LearnMind</p>
+    <div>
+      <p>LearnMind is an Arabic retrieval-augmented study assistant. It ships with GIS, communications and data science, and takes any course added as a text file.</p>
+      <p>Set in IBM Plex Sans Arabic and Amiri. Charts are drawn from the RAGAS results in the repository. Built with LangGraph, FAISS, OpenAI, Streamlit and RAGAS.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const C = {
+  gis:   {en: "GIS",            ar: "نظم المعلومات الجغرافية", c: "var(--c-gis)", n: 90},
+  comms: {en: "Communications", ar: "مبادئ الاتصالات", c: "var(--c-comms)", n: 70},
+  ds:    {en: "Data science",   ar: "التقنيات الحديثة وعلم البيانات", c: "var(--c-ds)", n: 54}
+};
+const order = ["gis", "comms", "ds"];
+const AN = ["", "١", "٢"];
+const m = (n, t) => `<mark data-n="${n}" data-a="${AN[n]}">${t}</mark>`;
+
+/* ---------- the annotated sheet ---------- */
+const ex = {
+  gis: {
+    q: "ما قيمة معامل صلة الجوار لجرائم سرقة السيارات بمدينة الرياض؟",
+    a: `قيمة معامل صلة الجوار لجرائم سرقة السيارات في مدينة الرياض ${m(1, "هي 0.39")}. هذه القيمة تشير إلى أن الجرائم ${m(2, "تشكل نمطًا متقاربًا ولكن غير منتظم")}، أي أن هناك تجمعًا للجرائم في بعض المناطق.`,
+    s: `من الشكل السابق، قيمة معامل صلة الجوار لجرائم سرقة السيارات بالرياض ${m(1, "(٠٫٣٩)")} وهذا يعني بأن هذه الجرائم ${m(2, "تشكل نمطًا متقاربًا لكن غير منتظم")}.`,
+    ref: "شكل (٦٥/٤)، ص ١٩٣", sc: [1.00, 0.88, 1.00]
+  },
+  comms: {
+    q: "ما التقنية التي يستند إليها نظام تيترا في إدارة الاتصال؟",
+    a: `يعتمد نظام تيترا (Tetra) على ${m(1, "تقنية نفاذ متعدد التقسيم الوقتي (TDMA)")}. هذه التقنية ${m(2, "تسمح لعدد من المستخدمين بمشاركة قناة التردد نفسها")} بشكل آمن.`,
+    s: `وتستند هذه الخدمة على ${m(1, "تكنولوجيا نفاذ متعدد التقسيم الوقتي TDMA")}، والذي ${m(2, "يسمح لعديد من المستخدمين بمشاركتهم قناة التردد ذاتها")} على نحو آمن.`,
+    ref: "مكونات نظام تترا، شكل (٨٣)", sc: [1.00, 0.93, 1.00]
+  },
+  ds: {
+    q: "ما المكونات الفرعية الرئيسية لوحدة المعالجة المركزية (CPU)؟",
+    a: `تتكون وحدة المعالجة المركزية من مكونين: ${m(1, "وحدة الحساب والمنطق (ALU)")} المسؤولة عن العمليات الحسابية والمنطقية، و${m(2, "وحدة التحكم (CU)")} التي تضمن عمل مكونات الحاسب معًا لتنفيذ التعليمات.`,
+    s: `وحدة المعالجة المركزية (CPU) تحتوي على مكونين فرعيين: ${m(1, "وحدة الحساب والمنطق (ALU)")} وهي المسئولة عن جميع العمليات الحسابية والمنطقية للبيانات، و${m(2, "وحدة التحكم (CU)")} التي تتأكد من عمل جميع مكونات الحاسب معاً لتنفيذ التعليمات.`,
+    ref: "ص ١٠", sc: [1.00, 0.79, 1.00]
+  }
+};
+$("tabs").innerHTML = order.map(k => `<button class="tab" role="tab" id="t-${k}" aria-selected="false" aria-controls="sheet" tabindex="-1" style="--c:${C[k].c}"><span class="dot"></span>${C[k].en}</button>`).join("");
+const sheet = $("sheet"), desk = $("demo");
+const names = ["Faithfulness", "Answer relevancy", "Context recall"];
+function show(k, focus) {
+  const e = ex[k];
+  for (const b of $("tabs").children) { const on = b.id === "t-" + k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }
+  desk.classList.remove("sweep");
+  $("q").textContent = e.q;
+  $("a").innerHTML = e.a;
+  $("s").innerHTML = e.s;
+  $("ref").textContent = `${C[k].ar}، ${e.ref}`;
+  $("srclbl").textContent = `In the margin: the retrieved passage from the ${C[k].en} book`;
+  $("scores").innerHTML = e.sc.map((v, i) => `<div class="meter"><span>${names[i]}</span><div><i data-w="${v * 100}%"></i></div><b class="num">${v.toFixed(2)}</b></div>`).join("");
+  void desk.offsetWidth;
+  desk.classList.add("sweep");
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.querySelectorAll(".meter i").forEach(i => i.style.width = i.dataset.w)));
+  if (focus) $("t-" + k).focus();
+}
+$("tabs").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) show(b.id.slice(2)); });
+const step = d => {
+  const cur = order.findIndex(k => $("t-" + k).getAttribute("aria-selected") === "true");
+  show(order[(cur + d + order.length) % order.length], true);
+};
+// the tabs run right to left, like the page they sit on
+$("tabs").addEventListener("keydown", ev => {
+  if (ev.key === "ArrowLeft") step(1); else if (ev.key === "ArrowRight") step(-1);
+});
+sheet.addEventListener("pointerover", ev => { const mk = ev.target.closest("mark[data-n]"); sheet.dataset.hl = mk ? mk.dataset.n : ""; });
+sheet.addEventListener("pointerleave", () => sheet.dataset.hl = "");
+show("gis");
+
+/* ---------- nav ---------- */
+const nav = $("nav");
+const links = [...nav.querySelectorAll(".l")];
+const onScroll = () => {
+  nav.classList.toggle("solid", scrollY > 60);
+  let cur = null;
+  for (const a of links) { const s = document.querySelector(a.getAttribute("href")); if (s && s.getBoundingClientRect().top < 140) cur = a; }
+  links.forEach(a => a.setAttribute("aria-current", a === cur));
+};
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+
+/* ---------- verdict rulers ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("on");
+  e.target.querySelectorAll(".ruler i").forEach(i => i.style.width = i.dataset.w);
+  io.unobserve(e.target);
+}), {threshold: .4});
+io.observe($("vd"));
+
+/* ---------- pipeline grid ---------- */
+const books = {gis: {w: 40447, p: 126}, comms: {w: 20944, p: 115}, ds: {w: 10040, p: 97}};
+const hits = new Set([130, 133, 141, 150, 152, 167, 178, 190, 205, 61]);
+let idx = 0;
+$("g338").innerHTML = order.map(k => Array.from({length: books[k].p}, () => `<i style="--c:${C[k].c}"${hits.has(idx++) ? ' class="hit"' : ""}></i>`).join("")).join("");
+$("vleg").innerHTML = order.map(k => `<span><span class="dot" style="--c:${C[k].c}"></span>${C[k].en} ${books[k].p}</span>`).join("");
+
+/* ---------- app figure pins ---------- */
+const pins = [[20.3, 40.9], [72, 22.9], [90.6, 45.3], [89.5, 85.8]];
+$("shot").insertAdjacentHTML("beforeend", pins.map(([x, y], i) => `<button type="button" class="pin" data-p="${i + 1}" style="left:${x}%;top:${y}%" aria-label="Note ${i + 1}" aria-pressed="false">${i + 1}</button>`).join(""));
+const lightPin = p => {
+  document.querySelectorAll(".pin").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
+  document.querySelectorAll("#notes li").forEach(li => li.classList.toggle("on", li.dataset.p === p));
+};
+document.addEventListener("pointerover", ev => { const t = ev.target.closest(".pin,#notes li"); lightPin(t ? t.dataset.p : null); });
+document.addEventListener("focusin", ev => { if (ev.target.matches(".pin")) lightPin(ev.target.dataset.p); });
+
+/* ---------- books as page blocks ---------- */
+const fmt = n => n.toLocaleString("en-US");
+const wmax = 45000;
+$("scale").innerHTML = [0, 10000, 20000, 30000, 40000].map(t => `<span class="num" style="left:${t / wmax * 100}%">${t ? fmt(t) : "0 words"}</span>`).join("");
+$("blks").innerHTML = order.map(k => {
+  const b = books[k], wpp = Math.round(b.w / b.p);
+  return `<div class="blk" style="--c:${C[k].c}">
+    <div class="top"><div><span class="ar" dir="rtl" lang="ar">${C[k].ar}</span> <span class="en">${C[k].en}, ${C[k].n} test questions</span></div>
+    <p class="wpp"><b class="num">${wpp}</b> words per passage</p></div>
+    <div class="edge" style="--p:${b.p};width:${b.w / wmax * 100}%" role="img" aria-label="${C[k].en}: ${fmt(b.w)} words in ${b.p} passages" data-tip="${C[k].en}: ${fmt(b.w)} words cut into ${b.p} passages, about ${wpp} words each"></div>
+    <div class="meta"><span><b class="num">${fmt(b.w)}</b> words</span><span><b class="num">${b.p}</b> passages</span></div></div>`;
+}).join("");
+
+/* ---------- tooltip ---------- */
+const tip = $("tip");
+const place = (el, cx, cy) => {
+  tip.textContent = el.dataset.tip;
+  tip.style.opacity = 1;
+  const w = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(8, cx - w / 2), innerWidth - w - 8) + "px";
+  tip.style.top = (cy - tip.offsetHeight - 14) + "px";
+};
+document.addEventListener("pointermove", ev => {
+  const el = ev.target.closest("[data-tip]");
+  if (el) place(el, ev.clientX, ev.clientY); else tip.style.opacity = 0;
+});
+document.addEventListener("focusin", ev => {
+  const el = ev.target.closest("[data-tip]");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  place(el, r.left + r.width / 2, r.top);
+});
+document.addEventListener("focusout", () => tip.style.opacity = 0);
+
+}
+</script>
+</body>
+</html>
