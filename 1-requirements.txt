@@ -1,0 +1,13 @@
+# Runtime dependencies for the LearnMind app (streamlit_app.py and the pipeline it imports).
+# Pinned to versions verified to install together on Python 3.13 and to import the app's modules.
+# Evaluation-only extras (ragas, rouge_score, transformers, nltk, sacrebleu, tqdm) are not listed here.
+
+faiss-cpu==1.16.1
+langchain-community==0.4.2
+langchain-core==1.7.7
+langchain-experimental==0.4.2
+langchain-openai==1.7.4
+langgraph==1.2.25
+pydantic-settings==2.15.0
+PyPDF2==3.0.1
+streamlit==1.65.0
