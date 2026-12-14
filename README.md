@@ -58,7 +58,7 @@ It ships with three Arabic course books:
 | Modern Technologies and Data Science | التقنيات الحديثة وعلم البيانات | 97 |
 | **Total** | | **338** |
 
-Nothing in the pipeline is specific to these subjects: any course saved as a `.txt` file can be added (see [Adding a course](#adding-a-course)).
+Indexing and retrieval are not tied to these three subjects: any book saved as a `.txt` file in `data/text_data/` is chunked, embedded and searchable (see [Adding a course](#adding-a-course)). Two places do still name the three courses above: the answer prompt in `prompt.py`, which tells the model to stay inside them, and the `COURSES` list and starter questions in `streamlit_app.py`. Adding a fourth course means editing those as well.
 
 ---
 
@@ -201,14 +201,15 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
-pip install streamlit pydantic-settings
 ```
-
-> `streamlit` and `pydantic-settings` are imported by the app but not yet listed in `requirements.txt`, hence the second install line.
 
 ### Configure
 
-Create a `.env` file in the project root:
+Copy the template and fill it in. `.env` is git-ignored, so your key never reaches the repository.
+
+```bash
+cp .env.example .env
+```
 
 ```dotenv
 OPENAI_API_KEY=sk-...
@@ -288,7 +289,7 @@ Importing `RAG_chatbot` loads (or builds) the FAISS index.
 
 ### Re-running the evaluation
 
-Open [`Eval_NB.ipynb`](Eval_NB.ipynb). It additionally needs `ragas`, `rouge_score`, `transformers`, `nltk`, `sacrebleu` and `tqdm`. The notebook opens the source Q&A files and intermediate CSVs by bare file name, so run it from a folder containing them or adjust the paths to `Evaluation data/`.
+Open [`Eval_NB.ipynb`](Eval_NB.ipynb). It additionally needs `pandas`, `ragas`, `rouge_score`, `transformers`, `nltk`, `sacrebleu` and `tqdm`. The notebook opens the source Q&A files and intermediate CSVs by bare file name, so run it from a folder containing them or adjust the paths to `Evaluation data/`.
 
 ---
 
@@ -318,7 +319,7 @@ Open [`Eval_NB.ipynb`](Eval_NB.ipynb). It additionally needs `ragas`, `rouge_sco
 | Answer length | High recall but low precision against short reference answers | Tune the answer prompt for concision; add a length budget |
 | Citations | Answers do not show which passages they came from | Return passage references with each answer in the UI |
 | Tests | No automated test suite; quality is measured with the evaluation notebook | Add unit tests for chunking/normalisation and a small regression eval |
-| Dependencies | `requirements.txt` lacks `streamlit` and `pydantic-settings`, includes unused packages, and has no pinned versions | Pin and prune dependencies; add an evaluation extras file |
+| Dependencies | `requirements.txt` pins the app's runtime dependencies; the evaluation notebook's extras are installed by hand | Move the evaluation extras into `requirements-eval.txt` |
 | Streaming | Answers appear only when complete | Stream tokens from the graph to the UI |
 
 ---
